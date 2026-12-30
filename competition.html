@@ -1,263 +1,439 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>LVT Lyrics Competition | Lyrics Vibes Team</title>
+<meta name="theme-color" content="#03152d">
+<title>LVT | Competition Dashboard</title>
 
 <style>
-
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,Helvetica,sans-serif;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,Helvetica,sans-serif;
 }
-
-body{
-    background:#03152d;
-    color:#fff;
-    overflow-x:hidden;
-}
-
 :root{
-    --gold:#e0ad22;
-    --gold2:#f2c43d;
-    --navy:#03152d;
-    --card:#071f3d;
+ --navy:#03152d;
+ --card:#081f3b;
+ --gold:#e0ad22;
+ --gold2:#f2c43d;
+ --white:#fff;
+ --muted:#aebed0;
 }
-
+body{
+ background:var(--navy);
+ color:var(--white);
+ min-height:100vh;
+}
 header{
-    height:58px;
-    background:#050505;
-    border-bottom:1px solid var(--gold);
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 5%;
-    position:sticky;
-    top:0;
-    z-index:1000;
+ height:70px;
+ padding:0 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#050b16;
+ border-bottom:1px solid var(--gold);
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-
 .logo{
-    color:var(--gold2);
-    font-size:18px;
-    font-weight:bold;
+ color:var(--gold2);
+ font-size:20px;
+ font-weight:800;
+ letter-spacing:1px;
 }
-
-nav{
-    display:flex;
-    gap:27px;
+.logo span{color:white;}
+.header-tag{
+ color:var(--muted);
+ font-size:12px;
 }
-
-nav a{
-    color:#fff;
-    text-decoration:none;
-    font-size:13px;
-}
-
-nav a:hover{
-    color:var(--gold2);
-}
-
 .container{
-    width:94%;
-    max-width:1250px;
-    margin:auto;
+ width:92%;
+ max-width:1150px;
+ margin:auto;
 }
-
-/* HERO */
-
 .hero{
-    padding:40px 0 30px;
-    display:grid;
-    grid-template-columns:280px 1fr 260px;
-    gap:25px;
-    align-items:center;
+ padding:55px 0 35px;
+ text-align:center;
+}
+.hero-icon{
+ font-size:55px;
+ margin-bottom:12px;
+}
+.hero h1{
+ font-size:clamp(28px,5vw,43px);
+ color:var(--gold2);
+ margin-bottom:12px;
+}
+.hero p{
+ color:var(--muted);
+ line-height:1.7;
+ max-width:600px;
+ margin:auto;
+ font-size:14px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:20px 0 35px;
+}
+.stat{
+ background:var(--card);
+ border:1px solid rgba(224,173,34,.4);
+ border-radius:12px;
+ padding:20px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ color:var(--gold2);
+ font-size:27px;
+ margin-bottom:6px;
+}
+.stat span{
+ color:var(--muted);
+ font-size:12px;
+}
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin-bottom:18px;
+}
+.section-title h2{
+ font-size:21px;
+ color:var(--gold2);
+}
+.search{
+ width:100%;
+ max-width:300px;
+ padding:12px 15px;
+ border:1px solid #284361;
+ border-radius:8px;
+ background:#071a32;
+ color:white;
+ outline:none;
+}
+.search:focus{border-color:var(--gold);}
+.competitions{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:20px;
+ margin-bottom:35px;
+}
+.card{
+ background:linear-gradient(145deg,#0a2545,#06172e);
+ border:1px solid rgba(224,173,34,.5);
+ border-radius:14px;
+ padding:23px;
+ transition:.25s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:var(--gold2);
+ box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+.card-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:18px;
+}
+.trophy{font-size:35px;}
+.status{
+ background:rgba(224,173,34,.15);
+ color:var(--gold2);
+ border:1px solid rgba(224,173,34,.5);
+ padding:6px 10px;
+ border-radius:20px;
+ font-size:10px;
+ font-weight:bold;
+}
+.card h3{
+ font-size:20px;
+ margin-bottom:9px;
+}
+.date{
+ color:var(--gold2);
+ font-size:13px;
+ margin-bottom:17px;
+}
+.champion{
+ background:rgba(224,173,34,.08);
+ border:1px solid rgba(224,173,34,.3);
+ padding:14px;
+ border-radius:9px;
+ margin-bottom:18px;
+}
+.champion small{
+ color:var(--muted);
+ display:block;
+ margin-bottom:7px;
+}
+.champion strong{
+ color:var(--gold2);
+ font-size:16px;
+}
+.details{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ margin-bottom:18px;
+}
+.btn{
+ display:block;
+ width:100%;
+ padding:12px;
+ border:none;
+ border-radius:7px;
+ background:linear-gradient(90deg,#b57d05,#f2c43d);
+ color:#071a33;
+ font-size:13px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.btn:hover{filter:brightness(1.1);}
+.details-panel{
+ display:none;
+ background:#071a32;
+ border:1px solid var(--gold);
+ border-radius:12px;
+ padding:23px;
+ margin-bottom:30px;
+}
+.details-panel.active{display:block;}
+.details-panel h2{
+ color:var(--gold2);
+ margin-bottom:12px;
+}
+.details-panel p{
+ color:var(--muted);
+ line-height:1.8;
+ font-size:13px;
+}
+.result{
+ margin-top:18px;
+ border-collapse:collapse;
+ width:100%;
+}
+.result th,.result td{
+ padding:12px;
+ text-align:left;
+ border-bottom:1px solid #203b59;
+ font-size:13px;
+}
+.result th{color:var(--gold2);}
+footer{
+ border-top:1px solid rgba(224,173,34,.3);
+ padding:25px 10px;
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+footer strong{color:var(--gold2);}
+@media(max-width:700px){
+ header{height:60px;padding:0 4%;}
+ .header-tag{font-size:10px;}
+ .hero{padding:40px 0 25px;}
+ .stats{gap:8px;}
+ .stat{padding:14px 5px;}
+ .stat strong{font-size:22px;}
+ .stat span{font-size:10px;}
+ .competitions{grid-template-columns:1fr;}
+ .section-title{
+  align-items:flex-start;
+  flex-direction:column;
+ }
+ .search{max-width:none;}
+ .card{padding:19px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">LVT <span>COMPETITION</span></div>
+ <div class="header-tag">LYRICS VIBES TEAM</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+ <div class="hero-icon">🏆</div>
+ <h1>Competition Center</h1>
+ <p>
+ Welcome to the official Lyrics Vibes Team Competition Center.
+ Explore our competitions, celebrate our champions and
+ recognize the creativity of our members.
+ </p>
+</section>
+
+<section class="stats">
+ <div class="stat">
+  <strong>02</strong>
+  <span>Competitions</span>
+ </div>
+ <div class="stat">
+  <strong>02</strong>
+  <span>Champions</span>
+ </div>
+ <div class="stat">
+  <strong>2026</strong>
+  <span>Competition Year</span>
+ </div>
+</section>
+
+<section>
+ <div class="section-title">
+  <h2>Our Competitions</h2>
+  <input class="search" id="search"
+   type="search" placeholder="Search competition...">
+ </div>
+
+ <div class="competitions" id="competitions">
+
+  <!-- FIRST COMPETITION -->
+  <article class="card">
+   <div class="card-top">
+    <div class="trophy">🏆</div>
+    <span class="status">COMPLETED</span>
+   </div>
+
+   <h3>LVT Lyrics Competition</h3>
+   <div class="date">📅 27 June 2026</div>
+
+   <div class="champion">
+    <small>OFFICIAL CHAMPION</small>
+    <strong>🥇 SARAUTA LYRICS</strong>
+   </div>
+
+   <p class="details">
+    Celebrate the champion of the first LVT Lyrics Competition.
+    A special recognition of creativity and talent.
+   </p>
+
+   <button class="btn"
+    onclick="showCompetition('first')">
+    VIEW COMPETITION DETAILS →
+   </button>
+  </article>
+
+  <!-- SECOND COMPETITION -->
+  <article class="card">
+   <div class="card-top">
+    <div class="trophy">🏆</div>
+    <span class="status">COMPLETED</span>
+   </div>
+
+   <h3>LVT Lyrics Competition</h3>
+   <div class="date">📅 06 October 2026</div>
+
+   <div class="champion">
+    <small>OFFICIAL CHAMPION</small>
+    <strong>🥇 TEEMAHLUVLY LYRICS</strong>
+   </div>
+
+   <p class="details">
+    A competition celebrating the skills and creativity
+    of LVT members. Discover the final results.
+   </p>
+
+   <button class="btn"
+    onclick="showCompetition('second')">
+    VIEW COMPETITION DETAILS →
+   </button>
+  </article>
+
+ </div>
+</section>
+
+<!-- COMPETITION DETAILS -->
+<section class="details-panel" id="first">
+ <h2>🏆 June 2026 Competition</h2>
+ <p><strong>Date:</strong> 27 June 2026</p>
+ <p><strong>Champion:</strong> SARAUTA LYRICS</p>
+ <p>
+ Official champion of the LVT Lyrics Competition.
+ Congratulations on this achievement!
+ </p>
+ <button class="btn" style="margin-top:18px"
+  onclick="closeCompetition()">CLOSE DETAILS</button>
+</section>
+
+<section class="details-panel" id="second">
+ <h2>🏆 October 2026 Competition</h2>
+ <p><strong>Date:</strong> 06 October 2026</p>
+
+ <table class="result">
+  <thead>
+   <tr>
+    <th>Position</th>
+    <th>Participant</th>
+    <th>Points</th>
+   </tr>
+  </thead>
+  <tbody>
+   <tr>
+    <td>🥇 Champion</td>
+    <td>Teemahluvly</td>
+    <td>378</td>
+   </tr>
+   <tr>
+    <td>🥈 Second Place</td>
+    <td>Shalele Lyrics</td>
+    <td>388</td>
+   </tr>
+  </tbody>
+ </table>
+
+ <p style="margin-top:15px">
+ Congratulations to all participants for their creativity and effort.
+ </p>
+
+ <button class="btn" style="margin-top:18px"
+  onclick="closeCompetition()">CLOSE DETAILS</button>
+</section>
+
+</main>
+
+<footer>
+ <strong>LYRICS VIBES TEAM</strong><br>
+ Stay Connected • Stay Active • Stay Creative<br>
+ © 2026 Lyrics Vibes Team. All Rights Reserved.
+</footer>
+
+<script>
+function showCompetition(id){
+ document.querySelectorAll('.details-panel')
+  .forEach(panel=>panel.classList.remove('active'));
+
+ const panel=document.getElementById(id);
+ panel.classList.add('active');
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-.trophy{
-    text-align:center;
-    font-size:140px;
-    filter:drop-shadow(0 0 18px rgba(242,196,61,.5));
+function closeCompetition(){
+ document.querySelectorAll('.details-panel')
+  .forEach(panel=>panel.classList.remove('active'));
 }
 
-.title h1{
-    color:var(--gold2);
-    font-size:43px;
-    margin-bottom:12px;
-}
+document.getElementById('search').addEventListener('input',function(){
+ const value=this.value.toLowerCase();
 
-.title h2{
-    font-size:24px;
-    margin-bottom:12px;
-}
+ document.querySelectorAll('.card').forEach(card=>{
+  card.style.display=
+   card.innerText.toLowerCase().includes(value)
+   ?'block':'none';
+ });
+});
+</script>
 
-.title p{
-    color:#d4dce7;
-    line-height:1.7;
-}
-
-.completed{
-    border:1px solid var(--gold);
-    border-radius:10px;
-    padding:25px 15px;
-    text-align:center;
-    background:rgba(224,173,34,.08);
-}
-
-.completed .date{
-    color:var(--gold2);
-    font-size:22px;
-    font-weight:bold;
-    margin:12px 0;
-}
-
-/* BOX */
-
-.box{
-    border:1px solid rgba(224,173,34,.6);
-    border-radius:10px;
-    padding:20px;
-    margin-bottom:16px;
-    background:linear-gradient(180deg,#071f3d,#03152d);
-}
-
-.box h2{
-    color:var(--gold2);
-    font-size:20px;
-    margin-bottom:15px;
-}
-
-/* ABOUT */
-
-.about{
-    display:grid;
-    grid-template-columns:1.2fr 1fr;
-    gap:25px;
-}
-
-.about p{
-    color:#d3dce7;
-    line-height:1.8;
-    font-size:13px;
-}
-
-.features{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-}
-
-.feature{
-    padding:18px;
-    text-align:center;
-    border-left:1px solid rgba(255,255,255,.15);
-}
-
-.feature div{
-    font-size:28px;
-    margin-bottom:7px;
-}
-
-/* COLUMNS */
-
-.columns{
-    display:grid;
-    grid-template-columns:1.08fr 1fr;
-    gap:16px;
-}
-
-/* TABLE */
-
-.table-wrap{
-    overflow-x:auto;
-}
-
-table{
-    width:100%;
-    min-width:560px;
-    border-collapse:collapse;
-}
-
-th{
-    background:#06172f;
-    padding:11px;
-    text-align:left;
-    font-size:11px;
-    border-bottom:1px solid var(--gold);
-}
-
-td{
-    padding:9px;
-    font-size:11px;
-    border-bottom:1px solid rgba(255,255,255,.08);
-}
-
-.winner-row{
-    background:linear-gradient(
-        90deg,
-        rgba(224,173,34,.7),
-        rgba(174,119,0,.5)
-    );
-}
-
-.gold-text{
-    color:var(--gold2);
-    font-weight:bold;
-}
-
-/* WINNERS */
-
-.winners{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:12px;
-}
-
-.winner{
-    min-height:185px;
-    border:1px solid rgba(224,173,34,.7);
-    border-radius:9px;
-    padding:15px;
-    text-align:center;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    background:#061d3b;
-}
-
-.medal{
-    font-size:55px;
-}
-
-.place{
-    background:linear-gradient(90deg,#b57d05,#f2c43d);
-    color:#071a33;
-    padding:5px 12px;
-    border-radius:4px;
-    font-size:10px;
-    font-weight:bold;
-    margin:7px 0;
-}
-
-.winner h3{
-    font-size:14px;
-    margin-bottom:6px;
-}
-
-/* CERTIFICATE */
-
-.certificate{
-    margin-top:15px;
-    padding:20px;
-    border:1px solid rgba(224,173,34,.6);
-    border-radius:9px;
-    background:rgba(224,173,34,.07);
-}
-
-.certificate p{
-    color:#d2dae4;
-    font-size:12
+</body>
+</html>
